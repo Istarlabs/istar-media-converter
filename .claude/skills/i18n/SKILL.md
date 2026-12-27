@@ -178,6 +178,21 @@ not just `--help` — the error strings are the ones nobody looks at.
 If it comes out English: the domain does not match `setApplicationDomain()`, the entry is fuzzy, or
 `XDG_DATA_DIRS` does not reach the prefix. In that order.
 
+## Slint with messages built in Rust
+
+A Slint app has `@tr()` in `.slint` and messages its Rust side builds. Both go into one `.pot`:
+
+```toml
+flavour = ["slint", "rust"]
+sources = ["ui", "src"]
+extract_args = { slint = ["--no-default-translation-context"], rust = ["--keyword=tr!", "--keyword=tr_noop!"] }
+```
+
+Slint compiles `@tr()` into the binary per call site and offers no run-time lookup for bundled
+translations, so the Rust side reads the same `.po` files itself (`include_str!`). A macro is fine
+as long as it is named with `!` in `--keyword`. A text Rust already set keeps its language until it
+is computed again.
+
 ## Rust
 
 Same `.pot`, same `.po`, same commands — set `flavour = "rust"` in the `[i18n]` block and `i18n.py`

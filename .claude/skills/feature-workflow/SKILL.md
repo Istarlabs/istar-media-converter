@@ -71,6 +71,21 @@ already exist, and what is the nearest existing pattern"*, not just *"find X"*.
   another way: `python3 Scripts/repo.py assign`.
 - Big topics: group related issues, close them from **one** PR (`Closes #A, closes #B`).
 
+### Findings of a review (the `ux` skill's Blocker / Major / Minor)
+A review is filed before anything is fixed, so the findings outlive the conversation.
+
+- **The usual case: one issue per severity**, at most three: `UX review <area>: blockers`, `... major`,
+  `... minor`. Each finding is a `- [ ]` line in that issue: heuristic, place, what happens to the user,
+  the fix, and whether it was seen running or read in the code. A severity without findings gets no
+  issue. The three are worked in that order, one branch and PR each, `Closes #N`.
+- **Only with very many findings that do not depend on each other**: an epic per severity, one
+  sub-issue per finding (or per group that has to change together), linked from the epic as a
+  `- [ ] #N` task list. Findings that share a screen or a redesign stay in one issue: splitting them
+  makes PRs that overwrite each other.
+- When unsure, take the three issues; the user has found them enough so far.
+- The findings are reported to the user first (counts per severity, one line each), the issues filed
+  after, and the work starts with the most severe one.
+
 ## 2. Branch
 - Off the main branch: `python3 Scripts/repo.py branch feat/NNN-short-slug` (or
   `fix/NNN-short-slug`) — `NNN` = issue number, slug = kebab-case. It pulls first and refuses a
@@ -94,6 +109,7 @@ The project's language script is the first choice for building, testing and chec
 | .NET (also Godot with C#) | `python3 Scripts/dotnet.py verify` | `python3 Scripts/dotnet.py packages --vulnerable` |
 | Rust | `python3 Scripts/rust.py verify` | `python3 Scripts/rust.py packages` |
 | C++ / Qt / KDE | `python3 Scripts/cpp.py verify` | - |
+| Java (javac or Maven) | `python3 Scripts/java.py verify` | `python3 Scripts/java.py packages --outdated` |
 | PHP | `python3 Scripts/php.py verify` | - |
 | JavaScript / TypeScript | `python3 Scripts/web.py verify` | - |
 
