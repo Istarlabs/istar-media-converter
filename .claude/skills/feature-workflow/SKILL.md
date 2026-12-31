@@ -70,6 +70,9 @@ already exist, and what is the nearest existing pattern"*, not just *"find X"*.
   one-maintainer repository reads as nobody's, which is never what it means. Anything that arrived
   another way: `python3 Scripts/repo.py assign`.
 - Big topics: group related issues, close them from **one** PR (`Closes #A, closes #B`).
+- **Drafts and screenshots go in as pictures**: `--attach a.png 'b.png#What b shows'` on `issue-create`, `issue-edit`,
+  `comment`, `close`, `pr-create` and `pr-edit`. Never commit them for that, and never name a tool only this machine
+  reaches (Penpot): nobody else can open it.
 
 ### Findings of a review (the `ux` skill's Blocker / Major / Minor)
 A review is filed before anything is fixed, so the findings outlive the conversation.
@@ -79,9 +82,10 @@ A review is filed before anything is fixed, so the findings outlive the conversa
   the fix, and whether it was seen running or read in the code. A severity without findings gets no
   issue. The three are worked in that order, one branch and PR each, `Closes #N`.
 - **Only with very many findings that do not depend on each other**: an epic per severity, one
-  sub-issue per finding (or per group that has to change together), linked from the epic as a
-  `- [ ] #N` task list. Findings that share a screen or a redesign stay in one issue: splitting them
-  makes PRs that overwrite each other.
+  sub-issue per finding (or per group that has to change together), opened with `issue-create --parent EPIC`
+  (`--blocked-by N` when one has to wait for another). GitHub then keeps the list and its progress; on Forgejo,
+  which has neither, a `- [ ] #N` task list in the epic. Findings that share a screen or a redesign stay in one
+  issue: splitting them makes PRs that overwrite each other.
 - When unsure, take the three issues; the user has found them enough so far.
 - The findings are reported to the user first (counts per severity, one line each), the issues filed
   after, and the work starts with the most severe one.
